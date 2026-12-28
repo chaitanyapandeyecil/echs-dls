@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- UI uses Material UI v9 components with the theme in `src/lib/theme.ts`, not Tailwind classes or shadcn, because the owner asked for MUI 9.
+- Help content lives in `src/content/` (topics list plus one Markdown file per article) with no editor or content database, because the owner manages it in code.
