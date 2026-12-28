@@ -3,7 +3,7 @@ import CardActionArea, { type CardActionAreaProps } from "@mui/material/CardActi
 import MuiLink, { type LinkProps as MuiLinkProps } from "@mui/material/Link";
 import ListItemButton, { type ListItemButtonProps } from "@mui/material/ListItemButton";
 import { createLink } from "@tanstack/react-router";
-import { forwardRef } from "react";
+import { forwardRef, type Ref } from "react";
 
 // MUI components that navigate with the app's router.
 export const RouterLink = createLink(
@@ -14,18 +14,30 @@ export const RouterLink = createLink(
 
 export const RouterButton = createLink(
   forwardRef<HTMLAnchorElement, Omit<ButtonProps<"a">, "href">>((props, ref) => (
-    <Button component="a" ref={ref} {...props} />
+    <Button
+      {...(props as ButtonProps)}
+      {...{ component: "a" }}
+      ref={ref as Ref<HTMLButtonElement>}
+    />
   )),
 );
 
 export const RouterListItemButton = createLink(
   forwardRef<HTMLAnchorElement, Omit<ListItemButtonProps<"a">, "href">>((props, ref) => (
-    <ListItemButton component="a" ref={ref} {...props} />
+    <ListItemButton
+      {...(props as ListItemButtonProps)}
+      {...{ component: "a" }}
+      ref={ref as Ref<HTMLDivElement>}
+    />
   )),
 );
 
 export const RouterCardActionArea = createLink(
   forwardRef<HTMLAnchorElement, Omit<CardActionAreaProps<"a">, "href">>((props, ref) => (
-    <CardActionArea component="a" ref={ref} {...props} />
+    <CardActionArea
+      {...(props as CardActionAreaProps)}
+      {...{ component: "a" }}
+      ref={ref as Ref<HTMLButtonElement>}
+    />
   )),
 );

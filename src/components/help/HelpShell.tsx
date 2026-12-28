@@ -246,9 +246,6 @@ function Footer() {
       <MuiLink href={SITE.instagramUrl} underline="hover" sx={link}>
         Instagram
       </MuiLink>
-      <RouterLink to="/admin" underline="hover" sx={{ ...link, ml: "auto" }}>
-        Team sign in
-      </RouterLink>
     </Box>
   );
 }
